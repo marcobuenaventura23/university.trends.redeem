@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Customer Code Redemption</title>
+  <style>
+    body { font-family: Arial, sans-serif; margin: 40px; background: #f4f4f9; }
+    .container { max-width: 400px; margin: auto; padding: 20px; background: white; border-radius: 12px; box-shadow: 0 4px 8px rgba(0,0,0,0.1); }
+    h2 { text-align: center; }
+    input { width: 100%; padding: 10px; margin: 10px 0; border-radius: 8px; border: 1px solid #ccc; }
+    button { width: 100%; padding: 10px; background: #4CAF50; color: white; border: none; border-radius: 8px; cursor: pointer; }
+    button:hover { background: #45a049; }
+    .result { margin-top: 15px; padding: 10px; border-radius: 8px; text-align: center; font-weight: bold; }
+    .available { background: #d4edda; color: #155724; }
+    .redeemed { background: #f8d7da; color: #721c24; }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <h2>Redeem Your Code</h2>
+    <input type="text" id="codeInput" placeholder="Enter your code (e.g. CUST-0001)">
+    <button onclick="checkCode()">Check Code</button>
+    <div id="result" class="result"></div>
+  </div>
+
+  <script>
+    // Sample codes list (Available by default)
+    const codes = {
+      "CUST-0001": "Available",
+      "CUST-0002": "Redeemed",
+      "CUST-0003": "Available",
+      "CUST-0004": "Redeemed",
+      "CUST-0005": "Available"
+    };
+
+    function checkCode() {
+      const input = document.getElementById("codeInput").value.trim().toUpperCase();
+      const resultDiv = document.getElementById("result");
+
+      if (codes[input] === "Available") {
+        resultDiv.textContent = `✅ Code ${input} is available and now marked as redeemed!`;
+        resultDiv.className = "result available";
+        // Automatically mark the code as redeemed
+        codes[input] = "Redeemed";
+      } else if (codes[input] === "Redeemed") {
+        resultDiv.textContent = `❌ Code ${input} has already been redeemed.`;
+        resultDiv.className = "result redeemed";
+      } else {
+        resultDiv.textContent = "⚠️ Invalid code.";
+        resultDiv.className = "result redeemed";
+      }
+    }
+  </script>
+</body>
+</html>
